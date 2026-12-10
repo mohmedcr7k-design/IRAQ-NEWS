@@ -2,25 +2,25 @@
 feeds:
   # Iraqi news (Arabic)
   - name: أخبار العراق
-    url: "https://news.google.com/rss/search?q=العراق+when:1d&hl=ar&gl=IQ&ceid=IQ:ar"
+    url: "https://www.bing.com/news/search?q=%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82&format=rss&setlang=ar&cc=IQ&qft=interval%3d%227%22"
   # Football: Iraqi + Arab + world, results / transfers / awards
   - name: كرة القدم العراقية
-    url: "https://news.google.com/rss/search?q=الدوري+العراقي+OR+المنتخب+العراقي+OR+أسود+الرافدين+when:1d&hl=ar&gl=IQ&ceid=IQ:ar"
+    url: "https://www.bing.com/news/search?q=%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D9%8A%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%D9%8A%20OR%20%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AE%D8%A8%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%D9%8A%20OR%20%D8%A3%D8%B3%D9%88%D8%AF%20%D8%A7%D9%84%D8%B1%D8%A7%D9%81%D8%AF%D9%8A%D9%86&format=rss&setlang=ar&cc=IQ&qft=interval%3d%227%22"
   - name: نتائج المباريات
-    url: "https://news.google.com/rss/search?q=فوز+OR+يفوز+OR+يتغلب+OR+تعادل+كرة+القدم+when:1d&hl=ar&gl=IQ&ceid=IQ:ar"
+    url: "https://www.bing.com/news/search?q=%D9%81%D9%88%D8%B2%20OR%20%D9%8A%D9%81%D9%88%D8%B2%20OR%20%D9%8A%D8%AA%D8%BA%D9%84%D8%A8%20OR%20%D8%AA%D8%B9%D8%A7%D8%AF%D9%84%20%D9%83%D8%B1%D8%A9%20%D8%A7%D9%84%D9%82%D8%AF%D9%85&format=rss&setlang=ar&cc=IQ&qft=interval%3d%227%22"
   - name: الانتقالات
-    url: "https://news.google.com/rss/search?q=انتقالات+OR+يتعاقد+OR+صفقة+كرة+القدم+when:1d&hl=ar&gl=IQ&ceid=IQ:ar"
+    url: "https://www.bing.com/news/search?q=%D8%A7%D9%86%D8%AA%D9%82%D8%A7%D9%84%D8%A7%D8%AA%20OR%20%D9%8A%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%20OR%20%D8%B5%D9%81%D9%82%D8%A9%20%D9%83%D8%B1%D8%A9%20%D8%A7%D9%84%D9%82%D8%AF%D9%85&format=rss&setlang=ar&cc=IQ&qft=interval%3d%227%22"
   - name: دوري أبطال أوروبا
-    url: "https://news.google.com/rss/search?q=دوري+أبطال+أوروبا+when:1d&hl=ar&gl=IQ&ceid=IQ:ar"
+    url: "https://www.bing.com/news/search?q=%D8%AF%D9%88%D8%B1%D9%8A%20%D8%A3%D8%A8%D8%B7%D8%A7%D9%84%20%D8%A3%D9%88%D8%B1%D9%88%D8%A8%D8%A7&format=rss&setlang=ar&cc=IQ&qft=interval%3d%227%22"
   - name: دوري أبطال آسيا
-    url: "https://news.google.com/rss/search?q=دوري+أبطال+آسيا+when:1d&hl=ar&gl=IQ&ceid=IQ:ar"
+    url: "https://www.bing.com/news/search?q=%D8%AF%D9%88%D8%B1%D9%8A%20%D8%A3%D8%A8%D8%B7%D8%A7%D9%84%20%D8%A2%D8%B3%D9%8A%D8%A7&format=rss&setlang=ar&cc=IQ&qft=interval%3d%227%22"
   - name: الدوريات الخمس الكبرى
-    url: "https://news.google.com/rss/search?q=الدوري+الإنجليزي+OR+الدوري+الإسباني+OR+الدوري+الإيطالي+OR+الدوري+الألماني+OR+الدوري+الفرنسي+when:1d&hl=ar&gl=IQ&ceid=IQ:ar"
+    url: "https://www.bing.com/news/search?q=%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%20OR%20%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A5%D8%B3%D8%A8%D8%A7%D9%86%D9%8A%20OR%20%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A5%D9%8A%D8%B7%D8%A7%D9%84%D9%8A%20OR%20%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A3%D9%84%D9%85%D8%A7%D9%86%D9%8A%20OR%20%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D9%8A%20%D8%A7%D9%84%D9%81%D8%B1%D9%86%D8%B3%D9%8A&format=rss&setlang=ar&cc=IQ&qft=interval%3d%227%22"
   - name: الجوائز
-    url: "https://news.google.com/rss/search?q=الكرة+الذهبية+OR+أفضل+لاعب+OR+الحذاء+الذهبي+OR+لقب+دوري+أبطال+when:2d&hl=ar&gl=IQ&ceid=IQ:ar"
+    url: "https://www.bing.com/news/search?q=%D8%A7%D9%84%D9%83%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B0%D9%87%D8%A8%D9%8A%D8%A9%20OR%20%D8%A3%D9%81%D8%B6%D9%84%20%D9%84%D8%A7%D8%B9%D8%A8%20OR%20%D8%A7%D9%84%D8%AD%D8%B0%D8%A7%D8%A1%20%D8%A7%D9%84%D8%B0%D9%87%D8%A8%D9%8A%20OR%20%D9%84%D9%82%D8%A8%20%D8%AF%D9%88%D8%B1%D9%8A%20%D8%A3%D8%A8%D8%B7%D8%A7%D9%84&format=rss&setlang=ar&cc=IQ&qft=interval%3d%227%22"
   # Major war news only
   - name: أخبار الحرب
-    url: "https://news.google.com/rss/search?q=حرب+OR+غارات+OR+هدنة+OR+وقف+إطلاق+النار+when:1d&hl=ar&gl=IQ&ceid=IQ:ar"
+    url: "https://www.bing.com/news/search?q=%D8%AD%D8%B1%D8%A8%20OR%20%D8%BA%D8%A7%D8%B1%D8%A7%D8%AA%20OR%20%D9%87%D8%AF%D9%86%D8%A9%20OR%20%D9%88%D9%82%D9%81%20%D8%A5%D8%B7%D9%84%D8%A7%D9%82%20%D8%A7%D9%84%D9%86%D8%A7%D8%B1&format=rss&setlang=ar&cc=IQ&qft=interval%3d%227%22"
 
   # Video channels (YouTube RSS): every new video is published
   - {name: سكاي نيوز عربية, type: video, url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCIJXOvggjKtCagMfxvcCzAA"}
