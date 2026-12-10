@@ -7,6 +7,7 @@ import hashlib
 import shutil
 import subprocess
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from urllib.parse import quote, urlparse, parse_qs
@@ -25,7 +26,7 @@ log = logging.getLogger("iraq-news")
 
 BOT_TOKEN = os.environ["BOT_TOKEN"]
 CHANNEL_ID = os.environ["CHANNEL_ID"]
-POLL_SECONDS = int(os.getenv("POLL_SECONDS", "600"))
+POLL_SECONDS = int(os.getenv("POLL_SECONDS", "240"))
 MAX_POSTS_PER_CYCLE = int(os.getenv("MAX_POSTS_PER_CYCLE", "8"))
 MAX_AGE_HOURS = int(os.getenv("MAX_AGE_HOURS", "24"))
 DB_PATH = os.getenv("DB_PATH", "sent_ids.txt")
@@ -309,7 +310,10 @@ def telegram_send_video(caption, url):
 
 
 def item_id(entry):
-    raw = entry.get("id") or entry.get("guid") or entry.get("link") or entry.get("title", "")
+    # The same article reached through different Bing queries has different
+    # click ids but the same real URL, so identify items by the real URL.
+    link = real_url(entry.get("link", "")) if entry.get("link") else ""
+    raw = link or entry.get("id") or entry.get("guid") or entry.get("title", "")
     return hashlib.sha256(str(raw).encode("utf-8")).hexdigest()
 
 
@@ -324,22 +328,53 @@ def fetch_feed(source):
 
 
 ARABIC_NORMALIZE = str.maketrans({"أ": "ا", "إ": "ا", "آ": "ا", "ى": "ي", "ة": "ه", "ؤ": "و", "ئ": "ي"})
-STOPWORDS = {"في", "من", "على", "الى", "عن", "مع", "بعد", "قبل", "هذا", "هذه", "ان", "كما", "بين", "الذي", "التي"}
+STOPWORDS = {"في", "من", "على", "الى", "عن", "مع", "بعد", "قبل", "هذا", "هذه", "ان", "كما", "بين", "الذي", "التي",
+             "ذلك", "حول", "خلال", "ضد", "الي", "يوم", "اليوم", "امس", "عاجل", "فيديو", "صور"}
+# Words that appear in many unrelated headlines: they do not prove two items are the same story.
+GENERIC = {"عراق", "عراقي", "عراقيه", "بغداد", "رئيس", "وزير", "وزاره", "مجلس", "حكومه", "قبض", "متهم",
+           "اعلن", "يعلن", "يبحث", "يؤكد", "تفاصيل", "خبر", "اخبار", "قرار", "لقاء", "يلتقي", "بحث"}
+
+
+def stem(word):
+    for prefix in ("وال", "بال", "لل", "ال", "و"):
+        if word.startswith(prefix) and len(word) - len(prefix) >= 3:
+            word = word[len(prefix):]
+            break
+    if len(word) >= 5 and word[0] in "يتنا":
+        word = word[1:]
+    if len(word) >= 5 and word[-1] in "هنيا":
+        word = word[:-1]
+    return word
 
 
 def title_tokens(title):
-    title = re.sub(r"[\u064b-\u0652]", "", title).lower().translate(ARABIC_NORMALIZE)
-    words = re.findall(r"[\w]+", title)
-    return frozenset(w for w in words if len(w) > 2 and w not in STOPWORDS)
+    title = re.sub(r"[\u064b-\u0652\u0640]", "", title).lower().translate(ARABIC_NORMALIZE)
+    out = set()
+    for w in re.findall(r"[\w]+", title):
+        if w in STOPWORDS or (len(w) <= 2 and not w.isdigit()):
+            continue
+        w = stem(w)
+        if w not in GENERIC and len(w) > 1:
+            out.add(w)
+    return frozenset(out)
 
 
-def is_duplicate(tokens, known):
-    """Same story reported by another outlet: most of the words overlap."""
-    if len(tokens) < 3:
+def is_duplicate(tokens, known, strict=False):
+    """Same story reported by another outlet: enough distinctive words overlap.
+    strict (football): the same club can have many different stories, so ask for more."""
+    if len(tokens) < 2:
         return False
     for other in known:
-        common = len(tokens & other)
-        if common / min(len(tokens), len(other)) >= SIMILARITY and common >= 3:
+        common = tokens & other
+        n = len(common)
+        if not n:
+            continue
+        ratio = n / min(len(tokens), len(other))
+        latin = any(re.match(r"[a-z0-9]", w) and len(w) >= 2 for w in common)
+        if strict:
+            if n >= 4 and ratio >= 0.5:
+                return True
+        elif (n >= 3 and ratio >= 0.3) or (n >= 2 and ratio >= 0.25) or (latin and n >= 2):
             return True
     return False
 
@@ -366,8 +401,10 @@ def run_cycle(config, sent, titles, seed=False):
     candidates = []
     now = datetime.now(timezone.utc)
     iraq_words = config["keywords"].get("iraq", [])
-    for source in config["feeds"]:
-        for entry in fetch_feed(source):
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        fetched = list(pool.map(fetch_feed, config["feeds"]))
+    for source, entries in zip(config["feeds"], fetched):
+        for entry in entries:
             uid = item_id(entry)
             if uid in sent:
                 continue
@@ -380,13 +417,18 @@ def run_cycle(config, sent, titles, seed=False):
                 continue
             if any(w in text for w in config.get("exclude", [])):
                 continue
-            category = classify(text, config) or source.get("category")
+            category = classify(text, config)
+            if not category and source.get("category") and any(
+                w in text for w in iraq_words + config.get("iraq_extra", [])
+            ):
+                category = source["category"]
             if not category:
                 continue
             if category == "iraq_incident" and not any(w in text for w in iraq_words):
                 continue
-            if category.startswith("football") and not any(
-                w in text for w in config.get("football_scope", [])
+            if category.startswith("football") and not (
+                any(w in text for w in config.get("football_scope", []))
+                and any(w in text for w in config.get("football_context", []))
             ):
                 continue
             candidates.append((published, uid, entry, source, category))
@@ -401,7 +443,7 @@ def run_cycle(config, sent, titles, seed=False):
         if posted >= MAX_POSTS_PER_CYCLE and not seed:
             break
         tokens = title_tokens(split_title(clean_text(entry.get("title", "")), "")[0])
-        if is_duplicate(tokens, titles):
+        if is_duplicate(tokens, titles, strict=category.startswith("football") or category == "video"):
             sent.add(uid)
             continue
         if seed:
