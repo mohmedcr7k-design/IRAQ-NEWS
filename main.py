@@ -140,36 +140,62 @@ def telegram_send(text, image_url=None):
         return False
 
 
+CATEGORY_NAMES = {
+    "football_results": "⚽ نتيجة مباراة",
+    "football_transfers": "🔁 انتقالات اللاعبين",
+    "football_awards": "🏆 جوائز وألقاب",
+    "football": "⚽ كرة القدم",
+    "iraq": "🇮🇶 أخبار العراق",
+    "conflict": "🚨 الحرب",
+}
+CATEGORY_TAGS = {
+    "football_results": "#نتائج #كرة_القدم",
+    "football_transfers": "#انتقالات #كرة_القدم",
+    "football_awards": "#جوائز #كرة_القدم",
+    "football": "#كرة_القدم",
+    "iraq": "#العراق",
+    "conflict": "#الحرب",
+}
+
+
+def split_title(title, source_name):
+    """Google News titles end with ' - Publisher'; split it off."""
+    if " - " in title:
+        head, tail = title.rsplit(" - ", 1)
+        if len(tail) < 40:
+            return head.strip(), tail.strip()
+    return title, source_name
+
+
+def is_arabic(text):
+    letters = [c for c in text if c.isalpha()]
+    if not letters:
+        return True
+    arabic = sum(1 for c in letters if "\u0600" <= c <= "\u06ff")
+    return arabic / len(letters) > 0.5
+
+
 def make_post(entry, source_name, category):
     title = clean_text(entry.get("title", "خبر جديد"))
+    title, publisher = split_title(title, source_name)
+    if not is_arabic(title):
+        title = translate(title, "ar")
     summary = clean_text(entry.get("summary", "") or entry.get("description", ""))
-    summary = summary[:900]
+    summary, _ = split_title(summary, "")
+    # Google News summaries usually just repeat the title; skip those.
+    if summary and (summary[:40] in title or title[:40] in summary):
+        summary = ""
+    if summary and not is_arabic(summary):
+        summary = translate(summary, "ar")
+    summary = summary[:300]
     link = entry.get("link", "")
-    arabic_title = translate(title, "ar")
-    arabic_summary = translate(summary, "ar") if summary else ""
-    english_title = translate(title, "en")
-    english_summary = translate(summary, "en") if summary else ""
-    category_names = {
-        "iraq": "🇮🇶 أخبار العراق",
-        "conflict": "🌍 الحروب والنزاعات",
-        "football": "⚽ كرة القدم",
-    }
-    date_text = entry_time(entry).strftime("%Y-%m-%d %H:%M UTC")
-    lines = [
-        f"<b>{category_names.get(category, '📰 أخبار')}</b>",
-        "",
-        f"<b>🇮🇶 العربية</b>",
-        f"<b>{html.escape(arabic_title)}</b>",
-    ]
-    if arabic_summary:
-        lines.append(html.escape(arabic_summary))
-    lines += ["", "<b>🇬🇧 English</b>", f"<b>{html.escape(english_title)}</b>"]
-    if english_summary:
-        lines.append(html.escape(english_summary))
-    lines += ["", f"🕒 {date_text}", f"📰 المصدر: {html.escape(source_name)}"]
+    lines = [f"<b>{CATEGORY_NAMES.get(category, '📰 أخبار')}</b>", "", f"<b>{html.escape(title)}</b>"]
+    if summary:
+        lines += ["", html.escape(summary)]
+    lines += ["", f"📰 {html.escape(publisher)}"]
     if link:
-        lines.append(f'🔗 <a href="{html.escape(link, quote=True)}">اقرأ التفاصيل | Read more</a>')
-    lines += ["", "#IRAQ_NEWS"]
+        lines.append(f'🔗 <a href="{html.escape(link, quote=True)}">التفاصيل</a>')
+    lines += ["", CATEGORY_TAGS.get(category, "#أخبار")]
     return "\n".join(lines), get_image(entry)
 
 
@@ -200,6 +226,8 @@ def run_cycle(config, sent):
             if (now - published).total_seconds() > MAX_AGE_HOURS * 3600:
                 continue
             text = clean_text(entry.get("title", "") + " " + entry.get("summary", ""))
+            if any(w in text for w in config.get("exclude", [])):
+                continue
             category = classify(text, config)
             if not category:
                 continue
@@ -207,13 +235,18 @@ def run_cycle(config, sent):
 
     candidates.sort(key=lambda item: item[0], reverse=True)
     posted = 0
+    limits = config.get("limits", {})
+    per_cat = {}
     for _, uid, entry, source, category in candidates:
         if posted >= MAX_POSTS_PER_CYCLE:
             break
+        if per_cat.get(category, 0) >= limits.get(category, MAX_POSTS_PER_CYCLE):
+            continue
         message, image_url = make_post(entry, source["name"], category)
         if telegram_send(message, image_url):
             sent.add(uid)
             posted += 1
+            per_cat[category] = per_cat.get(category, 0) + 1
             save_sent(sent)
             time.sleep(1.2)
     log.info("Cycle complete: %s new posts; %s candidates", posted, len(candidates))
