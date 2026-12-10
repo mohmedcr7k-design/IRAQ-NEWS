@@ -1,0 +1,59 @@
+# RSS feeds. Add or remove feeds here without changing the Python code.
+feeds:
+  - name: Google News - Iraq Arabic
+    url: "https://news.google.com/rss/search?q=Iraq+OR+العراق&hl=ar&gl=IQ&ceid=IQ:ar"
+  - name: Google News - Iraq English
+    url: "https://news.google.com/rss/search?q=Iraq+news&hl=en&gl=US&ceid=US:en"
+  - name: Google News - conflicts
+    url: "https://news.google.com/rss/search?q=war+OR+conflict+OR+airstrike+OR+ceasefire&hl=en&gl=US&ceid=US:en"
+  - name: Google News - football
+    url: "https://news.google.com/rss/search?q=football+OR+soccer+OR+Iraq+national+team&hl=en&gl=US&ceid=US:en"
+  - name: Google News - Iraqi football
+    url: "https://news.google.com/rss/search?q=كرة+القدم+العراق&hl=ar&gl=IQ&ceid=IQ:ar"
+
+# Conservative keyword filter: only these three categories are published.
+keywords:
+  iraq:
+    - العراق
+    - بغداد
+    - كردستان
+    - البصرة
+    - الموصل
+    - كركوك
+    - iraq
+    - baghdad
+    - kurdistan
+    - basra
+    - mosul
+    - kirkuk
+  conflict:
+    - حرب
+    - الحرب
+    - نزاع
+    - اشتباك
+    - قصف
+    - غارة
+    - صاروخ
+    - هدنة
+    - ceasefire
+    - war
+    - conflict
+    - attack
+    - strike
+    - airstrike
+    - missile
+    - invasion
+  football:
+    - كرة القدم
+    - دوري
+    - منتخب
+    - مباراة
+    - هدف
+    - انتقالات
+    - football
+    - soccer
+    - premier league
+    - champions league
+    - fifa
+    - goal
+    - transfer
