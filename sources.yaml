@@ -1,59 +1,99 @@
 # RSS feeds. Add or remove feeds here without changing the Python code.
 feeds:
-  - name: Google News - Iraq Arabic
-    url: "https://news.google.com/rss/search?q=Iraq+OR+العراق&hl=ar&gl=IQ&ceid=IQ:ar"
-  - name: Google News - Iraq English
-    url: "https://news.google.com/rss/search?q=Iraq+news&hl=en&gl=US&ceid=US:en"
-  - name: Google News - conflicts
-    url: "https://news.google.com/rss/search?q=war+OR+conflict+OR+airstrike+OR+ceasefire&hl=en&gl=US&ceid=US:en"
-  - name: Google News - football
-    url: "https://news.google.com/rss/search?q=football+OR+soccer+OR+Iraq+national+team&hl=en&gl=US&ceid=US:en"
-  - name: Google News - Iraqi football
-    url: "https://news.google.com/rss/search?q=كرة+القدم+العراق&hl=ar&gl=IQ&ceid=IQ:ar"
+  # Iraqi news (Arabic)
+  - name: أخبار العراق
+    url: "https://news.google.com/rss/search?q=العراق+when:1d&hl=ar&gl=IQ&ceid=IQ:ar"
+  # Football: Iraqi + Arab + world, results / transfers / awards
+  - name: كرة القدم العراقية
+    url: "https://news.google.com/rss/search?q=الدوري+العراقي+OR+المنتخب+العراقي+OR+أسود+الرافدين+when:1d&hl=ar&gl=IQ&ceid=IQ:ar"
+  - name: نتائج المباريات
+    url: "https://news.google.com/rss/search?q=فوز+OR+يفوز+OR+يتغلب+OR+تعادل+كرة+القدم+when:1d&hl=ar&gl=IQ&ceid=IQ:ar"
+  - name: الانتقالات
+    url: "https://news.google.com/rss/search?q=انتقالات+OR+يتعاقد+OR+صفقة+كرة+القدم+when:1d&hl=ar&gl=IQ&ceid=IQ:ar"
+  - name: الجوائز
+    url: "https://news.google.com/rss/search?q=الكرة+الذهبية+OR+أفضل+لاعب+OR+الحذاء+الذهبي+OR+لقب+دوري+أبطال+when:2d&hl=ar&gl=IQ&ceid=IQ:ar"
+  # Major war news only
+  - name: أخبار الحرب
+    url: "https://news.google.com/rss/search?q=حرب+OR+غارات+OR+هدنة+OR+وقف+إطلاق+النار+when:1d&hl=ar&gl=IQ&ceid=IQ:ar"
 
-# Conservative keyword filter: only these three categories are published.
+# Categories are checked in this order. Football and Iraq come first.
+# A "conflict" item is published only if it matches a strong war keyword.
 keywords:
+  football_results:
+    - يفوز
+    - فوز
+    - فاز
+    - يتغلب
+    - تغلب
+    - يهزم
+    - تعادل
+    - نتيجة المباراة
+    - يتأهل
+    - تأهل
+  football_transfers:
+    - انتقال
+    - انتقالات
+    - يتعاقد
+    - تعاقد
+    - صفقة
+    - ينضم
+    - رحيل
+    - ميركاتو
+    - إعارة
+  football_awards:
+    - الكرة الذهبية
+    - أفضل لاعب
+    - جائزة
+    - الحذاء الذهبي
+    - يتوج
+    - تتويج
+    - لقب
+    - بطل الدوري
+    - بطولة
+    - كأس
+  football:
+    - كرة القدم
+    - الدوري
+    - المنتخب
+    - مباراة
+    - أسود الرافدين
+    - هدف
   iraq:
     - العراق
+    - عراقي
     - بغداد
     - كردستان
+    - أربيل
     - البصرة
     - الموصل
     - كركوك
-    - iraq
-    - baghdad
-    - kurdistan
-    - basra
-    - mosul
-    - kirkuk
+    - النجف
+    - كربلاء
   conflict:
-    - حرب
     - الحرب
-    - نزاع
-    - اشتباك
+    - حرب
+    - غارات
+    - غارة جوية
     - قصف
-    - غارة
-    - صاروخ
     - هدنة
-    - ceasefire
-    - war
-    - conflict
-    - attack
-    - strike
-    - airstrike
-    - missile
-    - invasion
-  football:
-    - كرة القدم
-    - دوري
-    - منتخب
-    - مباراة
-    - هدف
-    - انتقالات
-    - football
-    - soccer
-    - premier league
-    - champions league
-    - fifa
-    - goal
-    - transfer
+    - وقف إطلاق النار
+    - اجتياح
+    - صواريخ
+
+# Max posts per category in one cycle (keeps the channel balanced).
+limits:
+  football_results: 3
+  football_transfers: 3
+  football_awards: 2
+  football: 2
+  iraq: 4
+  conflict: 2
+
+# Items containing any of these are skipped.
+exclude:
+  - كرة اليد
+  - كرة السلة
+  - كرة الطائرة
+  - بث مباشر
+  - موعد المباراة
+  - توقعات
