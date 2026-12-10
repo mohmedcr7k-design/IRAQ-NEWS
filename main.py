@@ -9,11 +9,12 @@ import subprocess
 import tempfile
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
-from urllib.parse import quote
+from urllib.parse import quote, urlparse, parse_qs
 
 import feedparser
 import requests
 import yaml
+import trafilatura
 from bs4 import BeautifulSoup
 
 logging.basicConfig(
@@ -125,7 +126,7 @@ def classify(text, config):
 def telegram_send(text, image_url=None):
     payload = {"chat_id": CHANNEL_ID, "parse_mode": "HTML", "disable_web_page_preview": "true"}
     try:
-        if image_url:
+        if image_url and len(text) <= 1024:
             response = session.post(
                 f"{TELEGRAM_API}/sendPhoto",
                 data={**payload, "photo": image_url, "caption": text[:1024]},
@@ -183,20 +184,61 @@ def is_arabic(text):
     return arabic / len(letters) > 0.5
 
 
+def real_url(link):
+    """Bing News links redirect through apiclick.aspx?url=<real article>."""
+    if "bing.com/news/apiclick" in link:
+        target = parse_qs(urlparse(link).query).get("url")
+        if target:
+            return target[0]
+    return link
+
+
+def fetch_article(url):
+    """Return (body_text, og_image) of the article, or ("", None)."""
+    try:
+        response = session.get(url, timeout=15)
+        response.raise_for_status()
+        html_text = response.text
+    except Exception as exc:
+        log.info("Article fetch failed: %s", exc)
+        return "", None
+    text = trafilatura.extract(html_text, include_comments=False, include_tables=False) or ""
+    if text.lower().startswith("access denied") or len(text) < 150:
+        text = ""
+    match = re.search(r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)', html_text, re.I)
+    return text, match.group(1) if match else None
+
+
+def build_summary(body, title, limit=650):
+    """Take the first paragraphs of the article, cut at a sentence end."""
+    paragraphs = [clean_text(p) for p in body.split("\n") if len(clean_text(p)) > 40]
+    paragraphs = [p for p in paragraphs if p[:40] not in title and title[:40] not in p]
+    out = ""
+    for p in paragraphs:
+        if len(out) + len(p) > limit:
+            if not out:
+                cut = p[:limit]
+                end = max(cut.rfind("."), cut.rfind("؟"), cut.rfind("!"))
+                out = cut[: end + 1] if end > limit // 2 else cut.rsplit(" ", 1)[0] + "…"
+            break
+        out += ("\n\n" if out else "") + p
+    return out
+
+
 def make_post(entry, source_name, category):
     title = clean_text(entry.get("title", "خبر جديد"))
-    title, publisher = split_title(title, source_name)
+    title, publisher = split_title(title, entry.get("news_source") or source_name)
     if not is_arabic(title):
         title = translate(title, "ar")
-    summary = clean_text(entry.get("summary", "") or entry.get("description", ""))
-    summary, _ = split_title(summary, "")
-    # Google News summaries usually just repeat the title; skip those.
-    if summary and (summary[:40] in title or title[:40] in summary):
-        summary = ""
+    link = real_url(entry.get("link", ""))
+    snippet = clean_text(entry.get("summary", "") or entry.get("description", ""))
+    snippet, _ = split_title(snippet, "")
+    body, og_image = fetch_article(link) if category != "video" else ("", None)
+    summary = build_summary(body, title) if body else ""
+    if not summary and snippet and not (snippet[:40] in title or title[:40] in snippet):
+        summary = snippet[:650]
     if summary and not is_arabic(summary):
         summary = translate(summary, "ar")
-    summary = summary[:300]
-    link = entry.get("link", "")
     lines = [f"<b>{CATEGORY_NAMES.get(category, '📰 أخبار')}</b>", "", f"<b>{html.escape(title)}</b>"]
     if summary:
         lines += ["", html.escape(summary)]
@@ -204,7 +246,7 @@ def make_post(entry, source_name, category):
     if link:
         lines.append(f'🔗 <a href="{html.escape(link, quote=True)}">التفاصيل</a>')
     lines += ["", CATEGORY_TAGS.get(category, "#أخبار")]
-    return "\n".join(lines), get_image(entry)
+    return "\n".join(lines), get_image(entry) or og_image
 
 
 def download_video(url, workdir):
@@ -305,11 +347,15 @@ def run_cycle(config, sent):
 
     candidates.sort(key=lambda item: item[0], reverse=True)
     posted = 0
+    seen_titles = set()
     limits = config.get("limits", {})
     per_cat = {}
     for _, uid, entry, source, category in candidates:
         if posted >= MAX_POSTS_PER_CYCLE:
             break
+        title_key = clean_text(entry.get("title", ""))[:50]
+        if title_key in seen_titles:
+            continue
         if per_cat.get(category, 0) >= limits.get(category, MAX_POSTS_PER_CYCLE):
             continue
         message, image_url = make_post(entry, source["name"], category)
@@ -321,6 +367,7 @@ def run_cycle(config, sent):
             sent.add(uid)
             posted += 1
             per_cat[category] = per_cat.get(category, 0) + 1
+            seen_titles.add(title_key)
             save_sent(sent)
             time.sleep(1.2)
     log.info("Cycle complete: %s new posts; %s candidates", posted, len(candidates))
