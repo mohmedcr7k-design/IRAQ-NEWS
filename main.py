@@ -393,6 +393,36 @@ def save_titles(titles):
             f.write(" ".join(sorted(tokens)) + "\n")
 
 
+def categorize(text, source, config, iraq_words, allow_source_category=True):
+    """Return the category of an item, or None if it is not wanted."""
+    if any(w in text for w in config.get("exclude", [])):
+        return None
+    category = classify(text, config)
+    if not category and allow_source_category and source.get("category") and any(
+        w in text for w in iraq_words + config.get("iraq_extra", [])
+    ):
+        category = source["category"]
+    if not category:
+        return None
+    if category == "iraq_incident" and not any(w in text for w in iraq_words):
+        return None
+    if category.startswith("football") and not (
+        any(w in text for w in config.get("football_scope", []))
+        and any(w in text for w in config.get("football_context", []))
+    ):
+        return None
+    return category
+
+
+def is_saturated(tokens, known, cap):
+    """Many outlets cover one event. After `cap` posts that share two or more
+    distinctive words with this headline, stop posting more about it."""
+    if len(tokens) < 2:
+        return False
+    count = sum(1 for other in known if len(tokens & other) >= 2)
+    return count >= cap
+
+
 PRIORITY = {"iraq_incident": 0, "iraq": 1, "football_results": 2, "football_transfers": 3,
             "football_awards": 4, "football": 5, "conflict": 6, "video": 7}
 
@@ -413,23 +443,12 @@ def run_cycle(config, sent, titles, seed=False):
                 continue
             text = clean_text(entry.get("title", "") + " " + entry.get("summary", ""))
             if source.get("type") == "video":
-                candidates.append((published, uid, entry, source, "video"))
+                # Only videos that are about our topics, not every upload of a channel.
+                if categorize(text, source, config, iraq_words, allow_source_category=False) not in (None, "conflict"):
+                    candidates.append((published, uid, entry, source, "video"))
                 continue
-            if any(w in text for w in config.get("exclude", [])):
-                continue
-            category = classify(text, config)
-            if not category and source.get("category") and any(
-                w in text for w in iraq_words + config.get("iraq_extra", [])
-            ):
-                category = source["category"]
+            category = categorize(text, source, config, iraq_words)
             if not category:
-                continue
-            if category == "iraq_incident" and not any(w in text for w in iraq_words):
-                continue
-            if category.startswith("football") and not (
-                any(w in text for w in config.get("football_scope", []))
-                and any(w in text for w in config.get("football_context", []))
-            ):
                 continue
             candidates.append((published, uid, entry, source, category))
 
@@ -444,6 +463,10 @@ def run_cycle(config, sent, titles, seed=False):
             break
         tokens = title_tokens(split_title(clean_text(entry.get("title", "")), "")[0])
         if is_duplicate(tokens, titles, strict=category.startswith("football") or category == "video"):
+            sent.add(uid)
+            continue
+        cap = 3 if category.startswith("football") else 2
+        if is_saturated(tokens, titles, cap):
             sent.add(uid)
             continue
         if seed:
@@ -462,6 +485,7 @@ def run_cycle(config, sent, titles, seed=False):
         if ok:
             sent.add(uid)
             titles.append(tokens)
+            log.info("Posted [%s] %s", category, clean_text(entry.get("title", ""))[:90])
             posted += 1
             per_cat[category] = per_cat.get(category, 0) + 1
             time.sleep(1.2)
