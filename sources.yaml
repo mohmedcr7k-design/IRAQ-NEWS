@@ -22,6 +22,13 @@ feeds:
   - name: أخبار الحرب
     url: "https://news.google.com/rss/search?q=حرب+OR+غارات+OR+هدنة+OR+وقف+إطلاق+النار+when:1d&hl=ar&gl=IQ&ceid=IQ:ar"
 
+  # Video channels (YouTube RSS): every new video is published
+  - {name: سكاي نيوز عربية, type: video, url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCIJXOvggjKtCagMfxvcCzAA"}
+  - {name: العربية, type: video, url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCahpxixMCwoANAftn6IxkTg"}
+  - {name: روداو, type: video, url: "https://www.youtube.com/feeds/videos.xml?channel_id=UC14Sx9DtD_Tik9gLp4g6D7A"}
+  - {name: UEFA, type: video, url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCyGa1YEx9ST66rYrJTGIKOw"}
+  - {name: beIN SPORTS, type: video, url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCJUCcJUeh0Cz2xyKwkw5Q1w"}
+
 # Categories are checked in this order. Football and Iraq come first.
 # A "conflict" item is published only if it matches a strong war keyword.
 keywords:
@@ -138,6 +145,7 @@ limits:
   football: 2
   iraq: 4
   conflict: 2
+  video: 3
 
 # Items containing any of these are skipped.
 exclude:
