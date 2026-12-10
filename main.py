@@ -4,6 +4,9 @@ import time
 import html
 import logging
 import hashlib
+import shutil
+import subprocess
+import tempfile
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from urllib.parse import quote
@@ -25,6 +28,9 @@ POLL_SECONDS = int(os.getenv("POLL_SECONDS", "300"))
 MAX_POSTS_PER_CYCLE = int(os.getenv("MAX_POSTS_PER_CYCLE", "8"))
 MAX_AGE_HOURS = int(os.getenv("MAX_AGE_HOURS", "24"))
 DB_PATH = os.getenv("DB_PATH", "sent_ids.txt")
+VIDEO_DOWNLOAD = os.getenv("VIDEO_DOWNLOAD", "1") == "1"
+YT_COOKIES_FILE = os.getenv("YT_COOKIES_FILE", "")
+MAX_VIDEO_MB = 45
 CONFIG_PATH = os.getenv("SOURCES_FILE", "sources.yaml")
 TELEGRAM_API = f"https://api.telegram.org/bot{BOT_TOKEN}"
 
@@ -147,6 +153,7 @@ CATEGORY_NAMES = {
     "football": "⚽ كرة القدم",
     "iraq": "🇮🇶 أخبار العراق",
     "conflict": "🚨 الحرب",
+    "video": "🎬 فيديو",
 }
 CATEGORY_TAGS = {
     "football_results": "#نتائج #كرة_القدم",
@@ -155,6 +162,7 @@ CATEGORY_TAGS = {
     "football": "#كرة_القدم",
     "iraq": "#العراق",
     "conflict": "#الحرب",
+    "video": "#فيديو",
 }
 
 
@@ -199,6 +207,61 @@ def make_post(entry, source_name, category):
     return "\n".join(lines), get_image(entry)
 
 
+def download_video(url, workdir):
+    """Download a video (<= MAX_VIDEO_MB) with yt-dlp. Returns a file path or None."""
+    cmd = [
+        "yt-dlp", "--no-playlist", "--quiet", "--no-warnings",
+        "--max-filesize", f"{MAX_VIDEO_MB}M",
+        "-f", f"best[filesize<{MAX_VIDEO_MB}M][ext=mp4]/best[height<=480][ext=mp4]/best[filesize<{MAX_VIDEO_MB}M]",
+        "-o", os.path.join(workdir, "video.%(ext)s"),
+    ]
+    if YT_COOKIES_FILE:
+        cmd += ["--cookies", YT_COOKIES_FILE]
+    try:
+        subprocess.run(cmd + [url], check=True, capture_output=True, timeout=180)
+    except Exception as exc:
+        log.warning("Video download failed: %s", getattr(exc, "stderr", exc))
+        return None
+    files = [os.path.join(workdir, f) for f in os.listdir(workdir)]
+    if files and os.path.getsize(files[0]) <= MAX_VIDEO_MB * 1024 * 1024:
+        return files[0]
+    return None
+
+
+def telegram_send_video(caption, url):
+    """Upload the video file; if that is impossible, send the link so Telegram
+    shows its own video preview."""
+    if VIDEO_DOWNLOAD and shutil.which("yt-dlp"):
+        workdir = tempfile.mkdtemp(prefix="vid")
+        try:
+            path = download_video(url, workdir)
+            if path:
+                with open(path, "rb") as f:
+                    response = session.post(
+                        f"{TELEGRAM_API}/sendVideo",
+                        data={"chat_id": CHANNEL_ID, "parse_mode": "HTML",
+                              "caption": caption[:1024], "supports_streaming": "true"},
+                        files={"video": f},
+                        timeout=300,
+                    )
+                if response.ok:
+                    return True
+                log.warning("sendVideo failed (%s); sending link", response.status_code)
+        finally:
+            shutil.rmtree(workdir, ignore_errors=True)
+    try:
+        response = session.post(
+            f"{TELEGRAM_API}/sendMessage",
+            data={"chat_id": CHANNEL_ID, "parse_mode": "HTML", "text": caption[:4096]},
+            timeout=25,
+        )
+        response.raise_for_status()
+        return True
+    except Exception as exc:
+        log.error("Telegram send failed: %s", exc)
+        return False
+
+
 def item_id(entry):
     raw = entry.get("id") or entry.get("guid") or entry.get("link") or entry.get("title", "")
     return hashlib.sha256(str(raw).encode("utf-8")).hexdigest()
@@ -226,6 +289,9 @@ def run_cycle(config, sent):
             if (now - published).total_seconds() > MAX_AGE_HOURS * 3600:
                 continue
             text = clean_text(entry.get("title", "") + " " + entry.get("summary", ""))
+            if source.get("type") == "video":
+                candidates.append((published, uid, entry, source, "video"))
+                continue
             if any(w in text for w in config.get("exclude", [])):
                 continue
             category = classify(text, config)
@@ -247,7 +313,11 @@ def run_cycle(config, sent):
         if per_cat.get(category, 0) >= limits.get(category, MAX_POSTS_PER_CYCLE):
             continue
         message, image_url = make_post(entry, source["name"], category)
-        if telegram_send(message, image_url):
+        if category == "video":
+            ok = telegram_send_video(message, entry.get("link", ""))
+        else:
+            ok = telegram_send(message, image_url)
+        if ok:
             sent.add(uid)
             posted += 1
             per_cat[category] = per_cat.get(category, 0) + 1
