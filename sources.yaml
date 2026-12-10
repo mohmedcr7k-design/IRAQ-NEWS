@@ -44,6 +44,42 @@ feeds:
   - name: بغداد اليوم
     category: iraq
     url: "https://www.bing.com/news/search?q=site%3Abaghdadtoday.news&format=rss&setlang=ar&cc=IQ&qft=interval%3d%227%22"
+  - name: المحافظات الجنوبية
+    category: iraq
+    url: "https://www.bing.com/news/search?q=%D8%B0%D9%8A%20%D9%82%D8%A7%D8%B1%20OR%20%D9%85%D9%8A%D8%B3%D8%A7%D9%86%20OR%20%D8%A7%D9%84%D9%85%D8%AB%D9%86%D9%89%20OR%20%D8%A7%D9%84%D9%82%D8%A7%D8%AF%D8%B3%D9%8A%D8%A9%20OR%20%D8%A8%D8%A7%D8%A8%D9%84%20OR%20%D9%88%D8%A7%D8%B3%D8%B7%20OR%20%D8%A7%D9%84%D8%AF%D9%8A%D9%88%D8%A7%D9%86%D9%8A%D8%A9%20OR%20%D8%A7%D9%84%D9%86%D8%A7%D8%B5%D8%B1%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82&format=rss&setlang=ar&cc=IQ&qft=interval%3d%227%22"
+  - name: المحافظات الشمالية والغربية
+    category: iraq
+    url: "https://www.bing.com/news/search?q=%D9%86%D9%8A%D9%86%D9%88%D9%89%20OR%20%D8%B5%D9%84%D8%A7%D8%AD%20%D8%A7%D9%84%D8%AF%D9%8A%D9%86%20OR%20%D8%A7%D9%84%D8%A3%D9%86%D8%A8%D8%A7%D8%B1%20OR%20%D8%AF%D9%87%D9%88%D9%83%20OR%20%D8%AD%D9%84%D8%A8%D8%AC%D8%A9%20OR%20%D8%B3%D9%86%D8%AC%D8%A7%D8%B1%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82&format=rss&setlang=ar&cc=IQ&qft=interval%3d%227%22"
+  - name: الطقس والكوارث
+    category: iraq
+    url: "https://www.bing.com/news/search?q=%D8%A3%D9%85%D8%B7%D8%A7%D8%B1%20OR%20%D8%B3%D9%8A%D9%88%D9%84%20OR%20%D8%B9%D8%A7%D8%B5%D9%81%D8%A9%20OR%20%D8%AF%D8%B1%D8%AC%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AD%D8%B1%D8%A7%D8%B1%D8%A9%20OR%20%D8%A7%D9%84%D8%A3%D9%86%D9%88%D8%A7%D8%A1%20%D8%A7%D9%84%D8%AC%D9%88%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82&format=rss&setlang=ar&cc=IQ&qft=interval%3d%227%22"
+  - name: النازحون والخدمات
+    category: iraq
+    url: "https://www.bing.com/news/search?q=%D8%A7%D9%84%D9%86%D8%A7%D8%B2%D8%AD%D9%8A%D9%86%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%20OR%20%D9%85%D8%A7%D8%A1%20%D8%A7%D9%84%D8%B4%D8%B1%D8%A8%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%20OR%20%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1%20%D8%A8%D8%BA%D8%AF%D8%A7%D8%AF%20OR%20%D8%A7%D9%84%D9%88%D9%82%D9%88%D8%AF%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%20OR%20%D8%A7%D9%84%D8%B7%D8%B1%D9%82%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82&format=rss&setlang=ar&cc=IQ&qft=interval%3d%227%22"
+  - name: الاقتصاد والأسواق
+    category: iraq
+    url: "https://www.bing.com/news/search?q=%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1%20%D8%A7%D9%84%D8%AF%D9%88%D9%84%D8%A7%D8%B1%20%D8%A8%D8%BA%D8%AF%D8%A7%D8%AF%20OR%20%D8%B3%D8%B9%D8%B1%20%D8%A7%D9%84%D8%AF%D9%88%D9%84%D8%A7%D8%B1%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%20OR%20%D8%A7%D9%84%D8%B1%D9%88%D8%A7%D8%AA%D8%A8%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%20OR%20%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B2%D9%86%D8%A9%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%D9%8A%D8%A9%20OR%20%D8%A7%D9%84%D8%AF%D9%8A%D9%86%D8%A7%D8%B1%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%D9%8A&format=rss&setlang=ar&cc=IQ&qft=interval%3d%227%22"
+  - name: الاحتجاجات والتظاهرات
+    category: iraq
+    url: "https://www.bing.com/news/search?q=%D8%AA%D8%B8%D8%A7%D9%87%D8%B1%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%20OR%20%D8%A7%D8%AD%D8%AA%D8%AC%D8%A7%D8%AC%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%20OR%20%D8%A7%D8%B9%D8%AA%D8%B5%D8%A7%D9%85%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%20OR%20%D9%82%D8%B7%D8%B9%20%D8%B7%D8%B1%D9%8A%D9%82%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82&format=rss&setlang=ar&cc=IQ&qft=interval%3d%227%22"
+  - name: المرور والحوادث
+    category: iraq
+    url: "https://www.bing.com/news/search?q=%D8%AD%D8%A7%D8%AF%D8%AB%20%D9%85%D8%B1%D9%88%D8%B1%D9%8A%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%20OR%20%D8%A7%D9%86%D9%82%D9%84%D8%A7%D8%A8%20OR%20%D8%BA%D8%B1%D9%82%20OR%20%D8%B5%D8%B9%D9%82%20%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A6%D9%8A%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%20OR%20%D8%AD%D8%B1%D9%8A%D9%82%20%D9%85%D8%AC%D9%85%D8%B9%20%D8%A8%D8%BA%D8%AF%D8%A7%D8%AF&format=rss&setlang=ar&cc=IQ&qft=interval%3d%227%22"
+  - name: المخدرات والجريمة
+    category: iraq
+    url: "https://www.bing.com/news/search?q=%D8%B6%D8%A8%D8%B7%20%D9%85%D8%AE%D8%AF%D8%B1%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%20OR%20%D8%B9%D8%B5%D8%A7%D8%A8%D8%A9%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%20OR%20%D8%AC%D8%B1%D9%8A%D9%85%D8%A9%20%D9%82%D8%AA%D9%84%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%20OR%20%D8%A7%D8%B3%D8%AA%D8%AE%D8%A8%D8%A7%D8%B1%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AF%D8%A7%D8%AE%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%D9%8A%D8%A9&format=rss&setlang=ar&cc=IQ&qft=interval%3d%227%22"
+  - name: الصحة والتعليم
+    category: iraq
+    url: "https://www.bing.com/news/search?q=%D9%85%D8%B3%D8%AA%D8%B4%D9%81%D9%89%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%20OR%20%D9%88%D8%B2%D8%A7%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B5%D8%AD%D8%A9%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%D9%8A%D8%A9%20OR%20%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%20OR%20%D8%AC%D8%A7%D9%85%D8%B9%D8%A9%20%D8%A8%D8%BA%D8%AF%D8%A7%D8%AF%20OR%20%D9%88%D8%B2%D8%A7%D8%B1%D8%A9%20%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9&format=rss&setlang=ar&cc=IQ&qft=interval%3d%227%22"
+  - name: البرلمان والأحزاب
+    category: iraq
+    url: "https://www.bing.com/news/search?q=%D8%A7%D9%84%D8%A8%D8%B1%D9%84%D9%85%D8%A7%D9%86%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%D9%8A%20OR%20%D8%A7%D9%84%D8%A5%D8%B7%D8%A7%D8%B1%20%D8%A7%D9%84%D8%AA%D9%86%D8%B3%D9%8A%D9%82%D9%8A%20OR%20%D8%A7%D9%84%D8%A7%D9%86%D8%AA%D8%AE%D8%A7%D8%A8%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%D9%8A%D8%A9%20OR%20%D8%A7%D9%84%D9%83%D8%AA%D9%84%20%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B3%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%20OR%20%D8%AA%D8%B4%D9%83%D9%8A%D9%84%20%D8%A7%D9%84%D8%AD%D9%83%D9%88%D9%85%D8%A9%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%D9%8A%D8%A9&format=rss&setlang=ar&cc=IQ&qft=interval%3d%227%22"
+  - name: العراق والعالم
+    category: iraq
+    url: "https://www.bing.com/news/search?q=%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%20%D9%88%D8%A5%D9%8A%D8%B1%D8%A7%D9%86%20OR%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%20%D9%88%D8%AA%D8%B1%D9%83%D9%8A%D8%A7%20OR%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%20%D9%88%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9%20OR%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%20%D9%88%D8%A7%D9%84%D9%83%D9%88%D9%8A%D8%AA%20OR%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%20%D9%88%D8%A3%D9%85%D8%B1%D9%8A%D9%83%D8%A7%20OR%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%20%D9%88%D8%B3%D9%88%D8%B1%D9%8A%D8%A7&format=rss&setlang=ar&cc=IQ&qft=interval%3d%227%22"
+  - name: النفط والطاقة
+    category: iraq
+    url: "https://www.bing.com/news/search?q=%D9%86%D9%81%D8%B7%20%D8%A7%D9%84%D8%A8%D8%B5%D8%B1%D8%A9%20OR%20%D8%B5%D8%A7%D8%AF%D8%B1%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%81%D8%B7%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%D9%8A%D8%A9%20OR%20%D8%AD%D9%82%D9%84%20%D9%86%D9%81%D8%B7%D9%8A%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%20OR%20%D8%A7%D9%84%D8%BA%D8%A7%D8%B2%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%D9%8A%20OR%20%D8%A3%D9%88%D8%A8%D9%83%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82&format=rss&setlang=ar&cc=IQ&qft=interval%3d%227%22"
   # Football: Iraqi + Arab + world, results / transfers / awards
   - name: كرة القدم العراقية
     url: "https://www.bing.com/news/search?q=%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D9%8A%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%D9%8A%20OR%20%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AE%D8%A8%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%D9%8A%20OR%20%D8%A3%D8%B3%D9%88%D8%AF%20%D8%A7%D9%84%D8%B1%D8%A7%D9%81%D8%AF%D9%8A%D9%86&format=rss&setlang=ar&cc=IQ&qft=interval%3d%227%22"
@@ -59,6 +95,18 @@ feeds:
     url: "https://www.bing.com/news/search?q=%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%20OR%20%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A5%D8%B3%D8%A8%D8%A7%D9%86%D9%8A%20OR%20%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A5%D9%8A%D8%B7%D8%A7%D9%84%D9%8A%20OR%20%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A3%D9%84%D9%85%D8%A7%D9%86%D9%8A%20OR%20%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D9%8A%20%D8%A7%D9%84%D9%81%D8%B1%D9%86%D8%B3%D9%8A&format=rss&setlang=ar&cc=IQ&qft=interval%3d%227%22"
   - name: الجوائز
     url: "https://www.bing.com/news/search?q=%D8%A7%D9%84%D9%83%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B0%D9%87%D8%A8%D9%8A%D8%A9%20OR%20%D8%A3%D9%81%D8%B6%D9%84%20%D9%84%D8%A7%D8%B9%D8%A8%20OR%20%D8%A7%D9%84%D8%AD%D8%B0%D8%A7%D8%A1%20%D8%A7%D9%84%D8%B0%D9%87%D8%A8%D9%8A%20OR%20%D9%84%D9%82%D8%A8%20%D8%AF%D9%88%D8%B1%D9%8A%20%D8%A3%D8%A8%D8%B7%D8%A7%D9%84&format=rss&setlang=ar&cc=IQ&qft=interval%3d%227%22"
+  - name: الأندية العراقية
+    url: "https://www.bing.com/news/search?q=%D8%A7%D9%84%D8%B2%D9%88%D8%B1%D8%A7%D8%A1%20OR%20%D8%A7%D9%84%D8%B4%D8%B1%D8%B7%D8%A9%20OR%20%D8%A7%D9%84%D9%82%D9%88%D8%A9%20%D8%A7%D9%84%D8%AC%D9%88%D9%8A%D8%A9%20OR%20%D8%A7%D9%84%D8%B7%D9%84%D8%A8%D8%A9%20OR%20%D8%AF%D9%87%D9%88%D9%83%20OR%20%D9%86%D9%81%D8%B7%20%D8%A7%D9%84%D9%88%D8%B3%D8%B7%20OR%20%D8%A3%D8%B1%D8%A8%D9%8A%D9%84%20%D9%83%D8%B1%D8%A9%20%D8%A7%D9%84%D9%82%D8%AF%D9%85&format=rss&setlang=ar&cc=IQ&qft=interval%3d%227%22"
+  - name: منتخب العراق
+    url: "https://www.bing.com/news/search?q=%D8%A3%D8%B3%D9%88%D8%AF%20%D8%A7%D9%84%D8%B1%D8%A7%D9%81%D8%AF%D9%8A%D9%86%20OR%20%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AE%D8%A8%20%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%D9%8A%20OR%20%D8%A7%D9%84%D8%A7%D8%AA%D8%AD%D8%A7%D8%AF%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%D9%8A%20%D9%84%D9%83%D8%B1%D8%A9%20%D8%A7%D9%84%D9%82%D8%AF%D9%85%20OR%20%D9%85%D8%AF%D8%B1%D8%A8%20%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AE%D8%A8%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%D9%8A&format=rss&setlang=ar&cc=IQ&qft=interval%3d%227%22"
+  - name: أندية أوروبا الكبرى
+    url: "https://www.bing.com/news/search?q=%D8%B1%D9%8A%D8%A7%D9%84%20%D9%85%D8%AF%D8%B1%D9%8A%D8%AF%20OR%20%D8%A8%D8%B1%D8%B4%D9%84%D9%88%D9%86%D8%A9%20OR%20%D9%84%D9%8A%D9%81%D8%B1%D8%A8%D9%88%D9%84%20OR%20%D9%85%D8%A7%D9%86%D8%B4%D8%B3%D8%AA%D8%B1%20%D8%B3%D9%8A%D8%AA%D9%8A%20OR%20%D9%85%D8%A7%D9%86%D8%B4%D8%B3%D8%AA%D8%B1%20%D9%8A%D9%88%D9%86%D8%A7%D9%8A%D8%AA%D8%AF%20OR%20%D8%A8%D8%A7%D9%8A%D8%B1%D9%86%20%D9%85%D9%8A%D9%88%D9%86%D8%AE%20OR%20%D8%A8%D8%A7%D8%B1%D9%8A%D8%B3%20%D8%B3%D8%A7%D9%86%20%D8%AC%D9%8A%D8%B1%D9%85%D8%A7%D9%86%20OR%20%D8%A3%D8%B1%D8%B3%D9%86%D8%A7%D9%84%20OR%20%D8%AA%D8%B4%D9%8A%D9%84%D8%B3%D9%8A%20OR%20%D9%8A%D9%88%D9%81%D9%86%D8%AA%D9%88%D8%B3%20OR%20%D9%85%D9%8A%D9%84%D8%A7%D9%86%20OR%20%D8%A5%D9%86%D8%AA%D8%B1&format=rss&setlang=ar&cc=IQ&qft=interval%3d%227%22"
+  - name: نجوم الكرة
+    url: "https://www.bing.com/news/search?q=%D9%85%D8%A8%D8%A7%D8%A8%D9%8A%20OR%20%D9%87%D8%A7%D9%84%D8%A7%D9%86%D8%AF%20OR%20%D9%85%D9%8A%D8%B3%D9%8A%20OR%20%D8%B1%D9%88%D9%86%D8%A7%D9%84%D8%AF%D9%88%20OR%20%D8%B5%D9%84%D8%A7%D8%AD%20OR%20%D8%A8%D9%8A%D9%84%D9%8A%D9%86%D8%BA%D9%87%D8%A7%D9%85%20OR%20%D9%81%D9%8A%D9%86%D9%8A%D8%B3%D9%8A%D9%88%D8%B3%20OR%20%D9%84%D8%A7%D9%85%D9%8A%D9%86%20%D9%8A%D8%A7%D9%85%D8%A7%D9%84%20OR%20%D9%87%D8%A7%D8%B1%D9%8A%20%D9%83%D9%8A%D9%86&format=rss&setlang=ar&cc=IQ&qft=interval%3d%227%22"
+  - name: الدوري السعودي
+    url: "https://www.bing.com/news/search?q=%D8%AF%D9%88%D8%B1%D9%8A%20%D8%B1%D9%88%D8%B4%D9%86%20OR%20%D8%A7%D9%84%D9%87%D9%84%D8%A7%D9%84%20OR%20%D8%A7%D9%84%D9%86%D8%B5%D8%B1%20OR%20%D8%A7%D9%84%D8%A7%D8%AA%D8%AD%D8%A7%D8%AF%20OR%20%D8%A7%D9%84%D8%A3%D9%87%D9%84%D9%8A%20%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A&format=rss&setlang=ar&cc=IQ&qft=interval%3d%227%22"
+  - name: كأس العالم
+    url: "https://www.bing.com/news/search?q=%D9%83%D8%A3%D8%B3%20%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85%202026%20OR%20%D8%AA%D8%B5%D9%81%D9%8A%D8%A7%D8%AA%20%D8%A2%D8%B3%D9%8A%D8%A7%20OR%20%D9%83%D8%A3%D8%B3%20%D8%A2%D8%B3%D9%8A%D8%A7%20OR%20%D9%83%D8%A3%D8%B3%20%D8%A7%D9%84%D8%AE%D9%84%D9%8A%D8%AC&format=rss&setlang=ar&cc=IQ&qft=interval%3d%227%22"
   # Major war news only
   - name: أخبار الحرب
     url: "https://www.bing.com/news/search?q=%D8%AD%D8%B1%D8%A8%20OR%20%D8%BA%D8%A7%D8%B1%D8%A7%D8%AA%20OR%20%D9%87%D8%AF%D9%86%D8%A9%20OR%20%D9%88%D9%82%D9%81%20%D8%A5%D8%B7%D9%84%D8%A7%D9%82%20%D8%A7%D9%84%D9%86%D8%A7%D8%B1&format=rss&setlang=ar&cc=IQ&qft=interval%3d%227%22"
@@ -153,6 +201,23 @@ keywords:
 # Football is published only if it mentions one of these competitions or
 # top clubs (Iraqi football, European/Asian cups, the big five leagues).
 football_scope:
+  - الزوراء
+  - القوة الجوية
+  - الطلبة
+  - نفط الوسط
+  - دهوك
+  - بيلينغهام
+  - فينيسيوس
+  - يامال
+  - كين
+  - مانشستر سيتي
+  - كأس العالم
+  - تصفيات آسيا
+  - كأس آسيا
+  - كأس الخليج
+  - دوري روشن
+  - الأهلي السعودي
+  - الاتحاد العراقي
   - العراق
   - عراقي
   - أسود الرافدين
@@ -194,6 +259,76 @@ football_scope:
   - النصر
   - الاتحاد
 
+# Words that mark domestic Iraqi news even when the headline does not say 'Iraq'.
+iraq_extra:
+  - الحشد الشعبي
+  - الإطار التنسيقي
+  - مجلس القضاء الأعلى
+  - هيئة النزاهة
+  - الدينار
+  - السراي
+  - وزير الداخلية
+  - وزير الدفاع
+  - وزير النفط
+  - وزير الكهرباء
+  - وزير الصحة
+  - وزير التربية
+  - وزير المالية
+  - وزير الخارجية
+  - رئيس الوزراء
+  - رئيس مجلس النواب
+  - البرلمان
+  - ذي قار
+  - ميسان
+  - الأنبار
+  - نينوى
+  - ديالى
+  - دهوك
+  - السليمانية
+  - حلبجة
+  - الناصرية
+  - الديوانية
+  - الحلة
+  - الفلوجة
+  - الرمادي
+  - تكريت
+  - سامراء
+  - الكوت
+  - العمارة
+  - السماوة
+  - بابل
+  - واسط
+  - المثنى
+  - القادسية
+  - صلاح الدين
+  - الزيدي
+  - المالكي
+  - بارزاني
+  - الصدر
+  - السوداني
+
+# A football item must also mention football itself (not just a club's city name).
+football_context:
+  - كرة القدم
+  - مباراة
+  - المباراة
+  - الدوري
+  - لاعب
+  - اللاعب
+  - مدرب
+  - المدرب
+  - نادي
+  - المنتخب
+  - أهداف
+  - تعاقد
+  - ركلة
+  - ملعب
+  - دوري أبطال
+  - كأس
+  - تشكيلة
+  - تعادل
+  - الكرة الذهبية
+
 # Max posts per category in one cycle (keeps the channel balanced).
 limits:
   football_results: 3
@@ -201,7 +336,7 @@ limits:
   football_awards: 2
   football: 2
   iraq_incident: 3
-  iraq: 8
+  iraq: 10
   conflict: 2
   video: 3
 
@@ -217,3 +352,8 @@ exclude:
   - فنانة
   - مسلسل
   - ممثلة
+  - الهوكي
+  - تفسير حلم
+  - المنام
+  - برجك
+  - الأبراج
