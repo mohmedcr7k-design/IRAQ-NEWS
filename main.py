@@ -26,7 +26,7 @@ log = logging.getLogger("iraq-news")
 BOT_TOKEN = os.environ["BOT_TOKEN"]
 CHANNEL_ID = os.environ["CHANNEL_ID"]
 POLL_SECONDS = int(os.getenv("POLL_SECONDS", "600"))
-MAX_POSTS_PER_CYCLE = int(os.getenv("MAX_POSTS_PER_CYCLE", "6"))
+MAX_POSTS_PER_CYCLE = int(os.getenv("MAX_POSTS_PER_CYCLE", "8"))
 MAX_AGE_HOURS = int(os.getenv("MAX_AGE_HOURS", "24"))
 DB_PATH = os.getenv("DB_PATH", "sent_ids.txt")
 VIDEO_DOWNLOAD = os.getenv("VIDEO_DOWNLOAD", "1") == "1"
@@ -380,7 +380,7 @@ def run_cycle(config, sent, titles, seed=False):
                 continue
             if any(w in text for w in config.get("exclude", [])):
                 continue
-            category = classify(text, config)
+            category = classify(text, config) or source.get("category")
             if not category:
                 continue
             if category == "iraq_incident" and not any(w in text for w in iraq_words):
