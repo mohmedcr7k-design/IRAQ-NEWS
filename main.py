@@ -231,6 +231,10 @@ def run_cycle(config, sent):
             category = classify(text, config)
             if not category:
                 continue
+            if category.startswith("football") and not any(
+                w in text for w in config.get("football_scope", [])
+            ):
+                continue
             candidates.append((published, uid, entry, source, category))
 
     candidates.sort(key=lambda item: item[0], reverse=True)

@@ -10,6 +10,12 @@ feeds:
     url: "https://news.google.com/rss/search?q=فوز+OR+يفوز+OR+يتغلب+OR+تعادل+كرة+القدم+when:1d&hl=ar&gl=IQ&ceid=IQ:ar"
   - name: الانتقالات
     url: "https://news.google.com/rss/search?q=انتقالات+OR+يتعاقد+OR+صفقة+كرة+القدم+when:1d&hl=ar&gl=IQ&ceid=IQ:ar"
+  - name: دوري أبطال أوروبا
+    url: "https://news.google.com/rss/search?q=دوري+أبطال+أوروبا+when:1d&hl=ar&gl=IQ&ceid=IQ:ar"
+  - name: دوري أبطال آسيا
+    url: "https://news.google.com/rss/search?q=دوري+أبطال+آسيا+when:1d&hl=ar&gl=IQ&ceid=IQ:ar"
+  - name: الدوريات الخمس الكبرى
+    url: "https://news.google.com/rss/search?q=الدوري+الإنجليزي+OR+الدوري+الإسباني+OR+الدوري+الإيطالي+OR+الدوري+الألماني+OR+الدوري+الفرنسي+when:1d&hl=ar&gl=IQ&ceid=IQ:ar"
   - name: الجوائز
     url: "https://news.google.com/rss/search?q=الكرة+الذهبية+OR+أفضل+لاعب+OR+الحذاء+الذهبي+OR+لقب+دوري+أبطال+when:2d&hl=ar&gl=IQ&ceid=IQ:ar"
   # Major war news only
@@ -80,6 +86,50 @@ keywords:
     - اجتياح
     - صواريخ
 
+# Football is published only if it mentions one of these competitions or
+# top clubs (Iraqi football, European/Asian cups, the big five leagues).
+football_scope:
+  - العراق
+  - عراقي
+  - أسود الرافدين
+  - دوري أبطال أوروبا
+  - دوري أبطال آسيا
+  - الدوري الأوروبي
+  - الدوري الإنجليزي
+  - الدوري الإسباني
+  - الدوري الإيطالي
+  - الدوري الألماني
+  - الدوري الفرنسي
+  - البريميرليغ
+  - الليغا
+  - السيري آ
+  - البوندسليغا
+  - ريال مدريد
+  - برشلونة
+  - أتلتيكو مدريد
+  - مانشستر
+  - ليفربول
+  - أرسنال
+  - تشيلسي
+  - توتنهام
+  - بايرن
+  - دورتموند
+  - يوفنتوس
+  - ميلان
+  - إنتر
+  - نابولي
+  - باريس سان جيرمان
+  - مبابي
+  - ميسي
+  - رونالدو
+  - هالاند
+  - صلاح
+  - الكرة الذهبية
+  - الأهلي السعودي
+  - الهلال
+  - النصر
+  - الاتحاد
+
 # Max posts per category in one cycle (keeps the channel balanced).
 limits:
   football_results: 3
@@ -97,3 +147,4 @@ exclude:
   - بث مباشر
   - موعد المباراة
   - توقعات
+  - تذاكر
