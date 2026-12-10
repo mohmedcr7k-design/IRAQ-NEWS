@@ -25,13 +25,15 @@ log = logging.getLogger("iraq-news")
 
 BOT_TOKEN = os.environ["BOT_TOKEN"]
 CHANNEL_ID = os.environ["CHANNEL_ID"]
-POLL_SECONDS = int(os.getenv("POLL_SECONDS", "300"))
-MAX_POSTS_PER_CYCLE = int(os.getenv("MAX_POSTS_PER_CYCLE", "8"))
+POLL_SECONDS = int(os.getenv("POLL_SECONDS", "600"))
+MAX_POSTS_PER_CYCLE = int(os.getenv("MAX_POSTS_PER_CYCLE", "6"))
 MAX_AGE_HOURS = int(os.getenv("MAX_AGE_HOURS", "24"))
 DB_PATH = os.getenv("DB_PATH", "sent_ids.txt")
 VIDEO_DOWNLOAD = os.getenv("VIDEO_DOWNLOAD", "1") == "1"
 YT_COOKIES_FILE = os.getenv("YT_COOKIES_FILE", "")
 MAX_VIDEO_MB = 45
+TITLES_PATH = os.getenv("TITLES_PATH", "sent_titles.txt")
+SIMILARITY = 0.4
 CONFIG_PATH = os.getenv("SOURCES_FILE", "sources.yaml")
 TELEGRAM_API = f"https://api.telegram.org/bot{BOT_TOKEN}"
 
@@ -148,6 +150,7 @@ def telegram_send(text, image_url=None):
 
 
 CATEGORY_NAMES = {
+    "iraq_incident": "🚨 حدث عاجل في العراق",
     "football_results": "⚽ نتيجة مباراة",
     "football_transfers": "🔁 انتقالات اللاعبين",
     "football_awards": "🏆 جوائز وألقاب",
@@ -157,6 +160,7 @@ CATEGORY_NAMES = {
     "video": "🎬 فيديو",
 }
 CATEGORY_TAGS = {
+    "iraq_incident": "#العراق #عاجل",
     "football_results": "#نتائج #كرة_القدم",
     "football_transfers": "#انتقالات #كرة_القدم",
     "football_awards": "#جوائز #كرة_القدم",
@@ -319,9 +323,49 @@ def fetch_feed(source):
         return []
 
 
-def run_cycle(config, sent):
+ARABIC_NORMALIZE = str.maketrans({"أ": "ا", "إ": "ا", "آ": "ا", "ى": "ي", "ة": "ه", "ؤ": "و", "ئ": "ي"})
+STOPWORDS = {"في", "من", "على", "الى", "عن", "مع", "بعد", "قبل", "هذا", "هذه", "ان", "كما", "بين", "الذي", "التي"}
+
+
+def title_tokens(title):
+    title = re.sub(r"[\u064b-\u0652]", "", title).lower().translate(ARABIC_NORMALIZE)
+    words = re.findall(r"[\w]+", title)
+    return frozenset(w for w in words if len(w) > 2 and w not in STOPWORDS)
+
+
+def is_duplicate(tokens, known):
+    """Same story reported by another outlet: most of the words overlap."""
+    if len(tokens) < 3:
+        return False
+    for other in known:
+        common = len(tokens & other)
+        if common / min(len(tokens), len(other)) >= SIMILARITY and common >= 3:
+            return True
+    return False
+
+
+def load_titles():
+    try:
+        with open(TITLES_PATH, "r", encoding="utf-8") as f:
+            return [frozenset(line.split()) for line in f if line.strip()][-600:]
+    except FileNotFoundError:
+        return []
+
+
+def save_titles(titles):
+    with open(TITLES_PATH, "w", encoding="utf-8") as f:
+        for tokens in titles[-600:]:
+            f.write(" ".join(sorted(tokens)) + "\n")
+
+
+PRIORITY = {"iraq_incident": 0, "iraq": 1, "football_results": 2, "football_transfers": 3,
+            "football_awards": 4, "football": 5, "conflict": 6, "video": 7}
+
+
+def run_cycle(config, sent, titles, seed=False):
     candidates = []
     now = datetime.now(timezone.utc)
+    iraq_words = config["keywords"].get("iraq", [])
     for source in config["feeds"]:
         for entry in fetch_feed(source):
             uid = item_id(entry)
@@ -339,22 +383,32 @@ def run_cycle(config, sent):
             category = classify(text, config)
             if not category:
                 continue
+            if category == "iraq_incident" and not any(w in text for w in iraq_words):
+                continue
             if category.startswith("football") and not any(
                 w in text for w in config.get("football_scope", [])
             ):
                 continue
             candidates.append((published, uid, entry, source, category))
 
-    candidates.sort(key=lambda item: item[0], reverse=True)
+    # Most important category first, newest first inside it.
+    candidates.sort(key=lambda c: c[0], reverse=True)
+    candidates.sort(key=lambda c: PRIORITY.get(c[4], 9))
     posted = 0
-    seen_titles = set()
     limits = config.get("limits", {})
     per_cat = {}
     for _, uid, entry, source, category in candidates:
-        if posted >= MAX_POSTS_PER_CYCLE:
+        if posted >= MAX_POSTS_PER_CYCLE and not seed:
             break
-        title_key = clean_text(entry.get("title", ""))[:50]
-        if title_key in seen_titles:
+        tokens = title_tokens(split_title(clean_text(entry.get("title", "")), "")[0])
+        if is_duplicate(tokens, titles):
+            sent.add(uid)
+            continue
+        if seed:
+            # First start on an empty disk: remember what is already out there
+            # instead of re-posting it.
+            sent.add(uid)
+            titles.append(tokens)
             continue
         if per_cat.get(category, 0) >= limits.get(category, MAX_POSTS_PER_CYCLE):
             continue
@@ -365,21 +419,28 @@ def run_cycle(config, sent):
             ok = telegram_send(message, image_url)
         if ok:
             sent.add(uid)
+            titles.append(tokens)
             posted += 1
             per_cat[category] = per_cat.get(category, 0) + 1
-            seen_titles.add(title_key)
-            save_sent(sent)
             time.sleep(1.2)
-    log.info("Cycle complete: %s new posts; %s candidates", posted, len(candidates))
+    save_sent(sent)
+    save_titles(titles)
+    if seed:
+        log.info("First start: marked %s current items as already seen, nothing posted", len(sent))
+    else:
+        log.info("Cycle complete: %s new posts; %s candidates", posted, len(candidates))
 
 
 def main():
     config = load_config()
+    seed = not os.path.exists(DB_PATH)
     sent = load_sent()
+    titles = load_titles()
     log.info("IRAQ-NEWS started. Poll interval: %ss", POLL_SECONDS)
     while True:
         try:
-            run_cycle(config, sent)
+            run_cycle(config, sent, titles, seed)
+            seed = False
         except Exception:
             log.exception("Unexpected cycle error")
         time.sleep(POLL_SECONDS)

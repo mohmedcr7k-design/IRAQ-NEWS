@@ -3,6 +3,26 @@ feeds:
   # Iraqi news (Arabic)
   - name: أخبار العراق
     url: "https://www.bing.com/news/search?q=%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82&format=rss&setlang=ar&cc=IQ&qft=interval%3d%227%22"
+  - name: حوادث العراق
+    url: "https://www.bing.com/news/search?q=%D8%AD%D8%A7%D8%AF%D8%AB%20OR%20%D8%A7%D9%86%D9%81%D8%AC%D8%A7%D8%B1%20OR%20%D8%AD%D8%B1%D9%8A%D9%82%20OR%20%D8%A7%D8%BA%D8%AA%D9%8A%D8%A7%D9%84%20OR%20%D8%A7%D9%84%D9%82%D8%A8%D8%B6%20OR%20%D9%85%D9%82%D8%AA%D9%84%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82&format=rss&setlang=ar&cc=IQ&qft=interval%3d%227%22"
+  - name: الأمن العراقي
+    url: "https://www.bing.com/news/search?q=%D9%88%D8%B2%D8%A7%D8%B1%D8%A9%20%D8%A7%D9%84%D8%AF%D8%A7%D8%AE%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%D9%8A%D8%A9%20OR%20%D8%A7%D9%84%D8%A3%D9%85%D9%86%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%D9%8A%20OR%20%D8%A7%D9%84%D9%82%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A3%D9%85%D9%86%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%D9%8A%D8%A9&format=rss&setlang=ar&cc=IQ&qft=interval%3d%227%22"
+  - name: الحكومة العراقية
+    url: "https://www.bing.com/news/search?q=%D8%A7%D9%84%D8%AD%D9%83%D9%88%D9%85%D8%A9%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%D9%8A%D8%A9%20OR%20%D9%85%D8%AC%D9%84%D8%B3%20%D8%A7%D9%84%D9%88%D8%B2%D8%B1%D8%A7%D8%A1%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%D9%8A%20OR%20%D8%A7%D9%84%D8%A8%D8%B1%D9%84%D9%85%D8%A7%D9%86%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%D9%8A%20OR%20%D9%85%D8%AC%D9%84%D8%B3%20%D8%A7%D9%84%D9%86%D9%88%D8%A7%D8%A8%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%D9%8A&format=rss&setlang=ar&cc=IQ&qft=interval%3d%227%22"
+  - name: بغداد والمحافظات
+    url: "https://www.bing.com/news/search?q=%D8%A8%D8%BA%D8%AF%D8%A7%D8%AF%20OR%20%D8%A7%D9%84%D8%A8%D8%B5%D8%B1%D8%A9%20OR%20%D8%A7%D9%84%D9%85%D9%88%D8%B5%D9%84%20OR%20%D9%83%D8%B1%D9%83%D9%88%D9%83%20OR%20%D8%A7%D9%84%D9%86%D8%AC%D9%81%20OR%20%D8%A7%D9%84%D8%A3%D9%86%D8%A8%D8%A7%D8%B1%20OR%20%D8%AF%D9%8A%D8%A7%D9%84%D9%89&format=rss&setlang=ar&cc=IQ&qft=interval%3d%227%22"
+  - name: إقليم كردستان
+    url: "https://www.bing.com/news/search?q=%D8%A5%D9%82%D9%84%D9%8A%D9%85%20%D9%83%D8%B1%D8%AF%D8%B3%D8%AA%D8%A7%D9%86%20OR%20%D8%A3%D8%B1%D8%A8%D9%8A%D9%84%20OR%20%D8%A7%D9%84%D8%B3%D9%84%D9%8A%D9%85%D8%A7%D9%86%D9%8A%D8%A9%20OR%20%D8%AF%D9%87%D9%88%D9%83&format=rss&setlang=ar&cc=IQ&qft=interval%3d%227%22"
+  - name: اقتصاد العراق
+    url: "https://www.bing.com/news/search?q=%D8%A7%D9%84%D8%AF%D9%8A%D9%86%D8%A7%D8%B1%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%D9%8A%20OR%20%D8%A7%D9%84%D9%86%D9%81%D8%B7%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%D9%8A%20OR%20%D8%B1%D9%88%D8%A7%D8%AA%D8%A8%20%D8%A7%D9%84%D9%85%D9%88%D8%B8%D9%81%D9%8A%D9%86%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%20OR%20%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82&format=rss&setlang=ar&cc=IQ&qft=interval%3d%227%22"
+  - name: شفق نيوز
+    url: "https://www.bing.com/news/search?q=site%3Ashafaq.com&format=rss&setlang=ar&cc=IQ&qft=interval%3d%227%22"
+  - name: السومرية
+    url: "https://www.bing.com/news/search?q=site%3Aalsumaria.tv&format=rss&setlang=ar&cc=IQ&qft=interval%3d%227%22"
+  - name: وكالة الأنباء العراقية
+    url: "https://www.bing.com/news/search?q=site%3Aina.iq&format=rss&setlang=ar&cc=IQ&qft=interval%3d%227%22"
+  - name: 964
+    url: "https://www.bing.com/news/search?q=site%3A964media.com&format=rss&setlang=ar&cc=IQ&qft=interval%3d%227%22"
   # Football: Iraqi + Arab + world, results / transfers / awards
   - name: كرة القدم العراقية
     url: "https://www.bing.com/news/search?q=%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D9%8A%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%D9%8A%20OR%20%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AE%D8%A8%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%D9%8A%20OR%20%D8%A3%D8%B3%D9%88%D8%AF%20%D8%A7%D9%84%D8%B1%D8%A7%D9%81%D8%AF%D9%8A%D9%86&format=rss&setlang=ar&cc=IQ&qft=interval%3d%227%22"
@@ -32,6 +52,22 @@ feeds:
 # Categories are checked in this order. Football and Iraq come first.
 # A "conflict" item is published only if it matches a strong war keyword.
 keywords:
+  iraq_incident:
+    - حادث
+    - انفجار
+    - حريق
+    - اغتيال
+    - القبض على
+    - اعتقال
+    - مقتل
+    - سقوط
+    - فيضان
+    - زلزال
+    - عبوة
+    - اشتباك
+    - هجوم
+    - جريمة
+    - انهيار
   football_results:
     - يفوز
     - فوز
@@ -143,7 +179,8 @@ limits:
   football_transfers: 3
   football_awards: 2
   football: 2
-  iraq: 4
+  iraq_incident: 3
+  iraq: 5
   conflict: 2
   video: 3
 
