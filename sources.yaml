@@ -338,7 +338,7 @@ limits:
   iraq_incident: 3
   iraq: 10
   conflict: 2
-  video: 3
+  video: 2
 
 # Items containing any of these are skipped.
 exclude:
